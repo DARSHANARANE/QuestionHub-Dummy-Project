@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - QuestionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                QuestionHub
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="browse.html" class="nav-link">Browse Papers</a></li>
+                <li><a href="orders.html" class="nav-link">My Orders</a></li>
+                <li><a href="cart.html" class="nav-link cart-icon active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a></li>
+                <li><a href="admin-login.html" class="nav-link"><i class="fas fa-user-shield"></i> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white; padding: 3rem 1rem; text-align: center;">
+        <div class="container">
+            <h1><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+            <p>Review your selected question papers</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 2rem; margin-bottom: 3rem;">
+        <div style="display: grid; grid-template-columns: 1fr 400px; gap: 2rem;" class="cart-layout">
+            <!-- Cart Items -->
+            <div>
+                <div id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <div id="emptyCart" style="display: none; text-align: center; padding: 3rem; background: white; border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+                    <div style="font-size: 5rem; color: var(--gray-light); margin-bottom: 1rem;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Your cart is empty</h3>
+                    <p style="color: var(--gray); margin-bottom: 2rem;">Start adding question papers to your cart</p>
+                    <a href="browse.html" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Browse Papers
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div>
+                <div class="cart-summary">
+                    <h3 class="mb-3">Order Summary</h3>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal (<span id="itemCount">0</span> items)</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Discount</span>
+                        <span id="discount" class="text-success">-₹0.00</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Tax (18% GST)</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    
+                    <div class="summary-row" style="font-size: 1.5rem; color: var(--primary-color);">
+                        <span>Total</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label class="form-label">
+                            <i class="fas fa-tag"></i> Promo Code
+                        </label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" id="promoCode" class="form-control" placeholder="Enter code">
+                            <button class="btn btn-primary" onclick="applyPromoCode()">Apply</button>
+                        </div>
+                        <p class="form-text" id="promoMessage"></p>
+                    </div>
+
+                    <button class="btn btn-success btn-block btn-lg mt-3" onclick="proceedToCheckout()" id="checkoutBtn">
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </button>
+
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-light); font-size: 0.875rem; color: var(--gray);">
+                        <p><i class="fas fa-shield-alt"></i> Secure payment via Razorpay</p>
+                        <p><i class="fas fa-download"></i> Instant download after payment</p>
+                        <p><i class="fas fa-redo"></i> 7-day money-back guarantee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> QuestionHub</h3>
+                <p>Your trusted source for authentic question papers.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="browse.html">Browse Papers</a></li>
+                    <li><a href="orders.html">My Orders</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 QuestionHub. All rights reserved. | <strong>Demo Prototype</strong></p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/student.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCart();
+        });
+
+        function proceedToCheckout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promoCode').value.trim().toUpperCase();
+            const messageEl = document.getElementById('promoMessage');
+            
+            if (code === 'DEMO10') {
+                messageEl.textContent = '✓ 10% discount applied!';
+                messageEl.style.color = 'var(--success-color)';
+                // In a real app, apply the discount
+                loadCart();
+            } else if (code === 'STUDENT20') {
+                messageEl.textContent = '✓ 20% student discount applied!';
+                messageEl.style.color = 'var(--success-color)';
+                loadCart();
+            } else if (code) {
+                messageEl.textContent = '✗ Invalid promo code';
+                messageEl.style.color = 'var(--danger-color)';
+            }
+        }
+    </script>
+    
+    <style>
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</body>
+</html>

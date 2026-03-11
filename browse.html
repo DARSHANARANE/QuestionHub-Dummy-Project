@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Question Papers - QuestionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                QuestionHub
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="browse.html" class="nav-link active">Browse Papers</a></li>
+                <li><a href="orders.html" class="nav-link">My Orders</a></li>
+                <li><a href="cart.html" class="nav-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a></li>
+                <li><a href="admin-login.html" class="nav-link"><i class="fas fa-user-shield"></i> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white; padding: 3rem 1rem; text-align: center;">
+        <div class="container">
+            <h1><i class="fas fa-search"></i> Browse Question Papers</h1>
+            <p>Find the perfect question papers for your exam preparation</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 2rem; margin-bottom: 3rem;">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="searchInput"><i class="fas fa-search"></i> Search</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search by title, code...">
+                </div>
+                <div class="filter-group">
+                    <label for="subjectFilter"><i class="fas fa-book"></i> Subject</label>
+                    <select id="subjectFilter" class="form-control">
+                        <option value="">All Subjects</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Biology">Biology</option>
+                        <option value="English">English</option>
+                        <option value="History">History</option>
+                        <option value="Economics">Economics</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="yearFilter"><i class="fas fa-calendar"></i> Year</label>
+                    <select id="yearFilter" class="form-control">
+                        <option value="">All Years</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="universityFilter"><i class="fas fa-university"></i> University</label>
+                    <select id="universityFilter" class="form-control">
+                        <option value="">All Universities</option>
+                        <option value="MIT">MIT</option>
+                        <option value="Stanford">Stanford</option>
+                        <option value="Harvard">Harvard</option>
+                        <option value="Oxford">Oxford</option>
+                        <option value="Cambridge">Cambridge</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <button class="btn btn-sm btn-primary" onclick="applyFilters()">
+                    <i class="fas fa-filter"></i> Apply Filters
+                </button>
+                <button class="btn btn-sm btn-outline" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> Clear Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Info -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <p style="color: var(--gray);">
+                <span id="resultsCount">24</span> papers found
+            </p>
+            <div class="filter-group" style="margin: 0; min-width: 200px;">
+                <select id="sortFilter" class="form-control" onchange="sortPapers()">
+                    <option value="recent">Most Recent</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Papers Grid -->
+        <div class="grid grid-3" id="papersGrid">
+            <!-- Papers will be loaded here by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div style="display: flex; justify-content: center; margin-top: 3rem; gap: 0.5rem;" id="pagination">
+            <button class="btn btn-sm btn-outline"><i class="fas fa-chevron-left"></i></button>
+            <button class="btn btn-sm btn-primary">1</button>
+            <button class="btn btn-sm btn-outline">2</button>
+            <button class="btn btn-sm btn-outline">3</button>
+            <button class="btn btn-sm btn-outline">4</button>
+            <button class="btn btn-sm btn-outline"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> QuestionHub</h3>
+                <p>Your trusted source for authentic question papers from top universities across the country.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="browse.html">Browse Papers</a></li>
+                    <li><a href="orders.html">My Orders</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> support@questionhub.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Demo Address</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 QuestionHub. All rights reserved. | <strong>Demo Prototype</strong></p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/student.js"></script>
+    <script>
+        // Load papers on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPapers();
+            
+            // Check if there's a subject filter in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const subject = urlParams.get('subject');
+            if (subject) {
+                document.getElementById('subjectFilter').value = subject;
+                applyFilters();
+            }
+        });
+
+        function applyFilters() {
+            loadPapers();
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('subjectFilter').value = '';
+            document.getElementById('yearFilter').value = '';
+            document.getElementById('universityFilter').value = '';
+            loadPapers();
+        }
+
+        function sortPapers() {
+            loadPapers();
+        }
+    </script>
+</body>
+</html>

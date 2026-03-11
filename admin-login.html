@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - QuestionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h1>Admin Login</h1>
+                <p>Access the QuestionHub Admin Panel</p>
+            </div>
+
+            <!-- Demo Credentials Info -->
+            <div class="alert alert-info" style="text-align: left;">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Demo Credentials:</strong><br>
+                    Username: <code>admin</code><br>
+                    Password: <code>admin123</code>
+                </div>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="form-control" 
+                        placeholder="Enter username" 
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-control" 
+                        placeholder="Enter password" 
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="remember">
+                        <span style="font-size: 0.875rem;">Remember me</span>
+                    </label>
+                    <a href="#" style="font-size: 0.875rem; color: var(--primary-color);" onclick="alert('Demo: Password reset'); return false;">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--gray-light); text-align: center;">
+                <a href="index.html" style="color: var(--gray); font-size: 0.875rem;">
+                    <i class="fas fa-arrow-left"></i> Back to Student Portal
+                </a>
+            </div>
+
+            <!-- Security Info -->
+            <div style="margin-top: 2rem; text-align: center; font-size: 0.875rem; color: var(--gray);">
+                <p style="margin-bottom: 0.5rem;">
+                    <i class="fas fa-shield-alt"></i> Secure Admin Access
+                </p>
+                <p style="margin: 0;">
+                    All login attempts are monitored and logged
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Show loading
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+            loginBtn.disabled = true;
+            
+            // Simulate authentication
+            setTimeout(() => {
+                if (username === 'admin' && password === 'admin123') {
+                    // Store admin session (demo)
+                    sessionStorage.setItem('adminLoggedIn', 'true');
+                    sessionStorage.setItem('adminUsername', username);
+                    
+                    // Success
+                    loginBtn.innerHTML = '<i class="fas fa-check"></i> Success!';
+                    loginBtn.classList.remove('btn-primary');
+                    loginBtn.classList.add('btn-success');
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'admin-dashboard.html';
+                    }, 1000);
+                } else {
+                    // Error
+                    loginBtn.innerHTML = '<i class="fas fa-times"></i> Invalid Credentials';
+                    loginBtn.classList.remove('btn-primary');
+                    loginBtn.classList.add('btn-danger');
+                    
+                    // Reset button
+                    setTimeout(() => {
+                        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                        loginBtn.classList.remove('btn-danger');
+                        loginBtn.classList.add('btn-primary');
+                        loginBtn.disabled = false;
+                    }, 2000);
+                    
+                    alert('Invalid credentials! Please use:\\nUsername: admin\\nPassword: admin123');
+                }
+            }, 1500);
+        }
+
+        // Check if already logged in
+        if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+            window.location.href = 'admin-dashboard.html';
+        }
+    </script>
+</body>
+</html>

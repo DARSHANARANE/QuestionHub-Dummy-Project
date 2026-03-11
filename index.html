@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestionHub - Buy & Download Question Papers</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                QuestionHub
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="browse.html" class="nav-link">Browse Papers</a></li>
+                <li><a href="orders.html" class="nav-link">My Orders</a></li>
+                <li><a href="cart.html" class="nav-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a></li>
+                <li><a href="admin-login.html" class="nav-link"><i class="fas fa-user-shield"></i> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1><i class="fas fa-file-alt"></i> Your Source for Quality Question Papers</h1>
+            <p>Access thousands of previous year question papers from top universities. Prepare smarter, score better!</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="browse.html" class="btn btn-lg" style="background-color: white; color: var(--primary-color);">
+                    <i class="fas fa-search"></i> Browse Papers
+                </a>
+                <a href="#featured" class="btn btn-lg btn-outline" style="border-color: white; color: white;">
+                    <i class="fas fa-star"></i> Featured Papers
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Why Choose QuestionHub?</h2>
+            <div class="grid grid-3">
+                <div class="card text-center">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Verified Papers</h3>
+                    <p>All question papers are verified and checked for authenticity from official sources.</p>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 3rem; color: var(--success-color); margin-bottom: 1rem;">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Instant Download</h3>
+                    <p>Download your purchased papers immediately after payment. No waiting time!</p>
+                </div>
+                <div class="card text-center">
+                    <div style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p>Safe and secure payment processing through Razorpay gateway.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Papers -->
+    <section class="py-5" id="featured" style="background-color: white;">
+        <div class="container">
+            <h2 class="text-center mb-4">Featured Question Papers</h2>
+            <div class="grid grid-3" id="featuredPapers">
+                <!-- Featured papers will be loaded here by JavaScript -->
+            </div>
+            <div class="text-center mt-4">
+                <a href="browse.html" class="btn btn-primary btn-lg">
+                    View All Papers <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Browse by Subject</h2>
+            <div class="grid grid-4">
+                <a href="browse.html?subject=Mathematics" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>Mathematics</h4>
+                    <p class="text-gray">250+ Papers</p>
+                </a>
+                <a href="browse.html?subject=Physics" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: var(--success-color); margin-bottom: 1rem;">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h4>Physics</h4>
+                    <p class="text-gray">180+ Papers</p>
+                </a>
+                <a href="browse.html?subject=Chemistry" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: var(--warning-color); margin-bottom: 1rem;">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h4>Chemistry</h4>
+                    <p class="text-gray">165+ Papers</p>
+                </a>
+                <a href="browse.html?subject=Computer Science" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4>Computer Science</h4>
+                    <p class="text-gray">320+ Papers</p>
+                </a>
+                <a href="browse.html?subject=Biology" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: #10b981; margin-bottom: 1rem;">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h4>Biology</h4>
+                    <p class="text-gray">145+ Papers</p>
+                </a>
+                <a href="browse.html?subject=English" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>English</h4>
+                    <p class="text-gray">210+ Papers</p>
+                </a>
+                <a href="browse.html?subject=History" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: #ef4444; margin-bottom: 1rem;">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h4>History</h4>
+                    <p class="text-gray">95+ Papers</p>
+                </a>
+                <a href="browse.html?subject=Economics" class="card text-center" style="text-decoration: none;">
+                    <div style="font-size: 3rem; color: #8b5cf6; margin-bottom: 1rem;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Economics</h4>
+                    <p class="text-gray">130+ Papers</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white;">
+        <div class="container">
+            <div class="grid grid-4">
+                <div class="text-center">
+                    <h2 style="font-size: 3rem; margin-bottom: 0.5rem;">1500+</h2>
+                    <p style="font-size: 1.125rem;">Question Papers</p>
+                </div>
+                <div class="text-center">
+                    <h2 style="font-size: 3rem; margin-bottom: 0.5rem;">50+</h2>
+                    <p style="font-size: 1.125rem;">Universities</p>
+                </div>
+                <div class="text-center">
+                    <h2 style="font-size: 3rem; margin-bottom: 0.5rem;">10000+</h2>
+                    <p style="font-size: 1.125rem;">Happy Students</p>
+                </div>
+                <div class="text-center">
+                    <h2 style="font-size: 3rem; margin-bottom: 0.5rem;">4.8/5</h2>
+                    <p style="font-size: 1.125rem;">Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">What Students Say</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div style="color: var(--warning-color); font-size: 1.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"QuestionHub helped me prepare effectively for my exams. The papers are authentic and the download process is super smooth!"</p>
+                    <div style="margin-top: 1rem; font-weight: 600;">- Priya S., Engineering Student</div>
+                </div>
+                <div class="card">
+                    <div style="color: var(--warning-color); font-size: 1.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Best platform for previous year papers! Saved me so much time and the prices are very reasonable."</p>
+                    <div style="margin-top: 1rem; font-weight: 600;">- Rahul M., MBA Student</div>
+                </div>
+                <div class="card">
+                    <div style="color: var(--warning-color); font-size: 1.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Excellent collection of papers from various universities. The payment process through Razorpay is very secure."</p>
+                    <div style="margin-top: 1rem; font-weight: 600;">- Anjali K., Medical Student</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5" style="background-color: white;">
+        <div class="container text-center">
+            <h2 class="mb-3">Ready to Start Preparing?</h2>
+            <p style="font-size: 1.125rem; color: var(--gray); margin-bottom: 2rem;">
+                Join thousands of students who trust QuestionHub for their exam preparation
+            </p>
+            <a href="browse.html" class="btn btn-primary btn-lg">
+                <i class="fas fa-rocket"></i> Get Started Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> QuestionHub</h3>
+                <p>Your trusted source for authentic question papers from top universities across the country.</p>
+                <div style="margin-top: 1rem; font-size: 1.5rem;">
+                    <a href="#" style="margin-right: 1rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="margin-right: 1rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="margin-right: 1rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="browse.html">Browse Papers</a></li>
+                    <li><a href="orders.html">My Orders</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="browse.html?subject=Mathematics">Mathematics</a></li>
+                    <li><a href="browse.html?subject=Physics">Physics</a></li>
+                    <li><a href="browse.html?subject=Chemistry">Chemistry</a></li>
+                    <li><a href="browse.html?subject=Computer Science">Computer Science</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 QuestionHub. All rights reserved. | <strong>Demo Prototype</strong> - No real transactions</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

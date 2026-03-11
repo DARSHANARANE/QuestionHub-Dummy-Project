@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Papers - QuestionHub Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="admin-dashboard.html" class="navbar-brand">
+                <i class="fas fa-user-shield"></i>
+                QuestionHub Admin
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-globe"></i> Student Portal</a></li>
+                <li>
+                    <span class="nav-link">
+                        <i class="fas fa-user-circle"></i> <span id="adminUsername">Admin</span>
+                    </span>
+                </li>
+                <li><a href="#" onclick="adminLogout(); return false;" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Layout -->
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="admin-menu">
+                <li class="admin-menu-item">
+                    <a href="admin-dashboard.html" class="admin-menu-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="admin-menu-item">
+                    <a href="admin-papers.html" class="admin-menu-link active">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Question Papers</span>
+                    </a>
+                </li>
+                <li class="admin-menu-item">
+                    <a href="admin-orders.html" class="admin-menu-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h1>Question Papers Management</h1>
+                    <p style="color: var(--gray);">Upload, edit, and manage question papers</p>
+                </div>
+                <button class="btn btn-success btn-lg" onclick="showAddPaperModal()">
+                    <i class="fas fa-plus"></i> Add New Paper
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-4">
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem;" class="filters-layout">
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label"><i class="fas fa-search"></i> Search</label>
+                        <input type="text" id="paperSearch" class="form-control" placeholder="Search by title, code..." onkeyup="filterPapers()">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label class="form-label"><i class="fas fa-book"></i> Subject</label>
+                        <select id="subjectFilterAdmin" class="form-control" onchange="filterPapers()">
+                            <option value="">All Subjects</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Biology">Biology</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                            <option value="Economics">Economics</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button class="btn btn-outline btn-block" onclick="document.getElementById('paperSearch').value=''; document.getElementById('subjectFilterAdmin').value=''; filterPapers();">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Papers Table -->
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Title</th>
+                            <th>Subject</th>
+                            <th>University</th>
+                            <th>Year</th>
+                            <th>Price</th>
+                            <th>Pages</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="papersTable">
+                        <tr>
+                            <td colspan="9" style="text-align: center; color: var(--gray);">Loading papers...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Paper Modal -->
+    <div class="modal" id="addPaperModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Add New Question Paper</h3>
+                <button class="close-modal" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addPaperForm" onsubmit="handleAddPaper(event)">
+                    <div class="form-group">
+                        <label class="form-label">Paper Code *</label>
+                        <input type="text" class="form-control" placeholder="e.g., CS501" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Title *</label>
+                        <input type="text" class="form-control" placeholder="e.g., Machine Learning Fundamentals" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Subject *</label>
+                            <select class="form-control" required>
+                                <option value="">Select Subject</option>
+                                <option>Mathematics</option>
+                                <option>Physics</option>
+                                <option>Chemistry</option>
+                                <option>Computer Science</option>
+                                <option>Biology</option>
+                                <option>English</option>
+                                <option>History</option>
+                                <option>Economics</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Year *</label>
+                            <input type="number" class="form-control" placeholder="2024" min="2000" max="2030" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">University *</label>
+                            <input type="text" class="form-control" placeholder="e.g., MIT" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Price (₹) *</label>
+                            <input type="number" class="form-control" placeholder="299" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-control" rows="3" placeholder="Brief description of the paper content" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload PDF File *</label>
+                        <input type="file" class="form-control" accept=".pdf" required>
+                        <p class="form-text">Maximum file size: 10MB. Only PDF format accepted.</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Number of Pages</label>
+                            <input type="number" class="form-control" placeholder="15" min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding-top: 2rem;">
+                                <input type="checkbox">
+                                <span>Mark as Popular</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-success" onclick="document.getElementById('addPaperForm').requestSubmit()">
+                    <i class="fas fa-check"></i> Add Paper
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+    
+    <style>
+        @media (max-width: 768px) {
+            .filters-layout {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</body>
+</html>
